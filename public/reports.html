@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Ops - Reports</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="app-container">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">Field Ops</div>
+            <div class="sidebar-subtitle">UNIT 04 - SECTOR C</div>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="/admin_dashboard.html" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                DASHBOARD
+            </a></li>
+            <li><a href="/inspectiontop.html" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                INSPECTIONS
+            </a></li>
+            <li><a href="/dashboard.html" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                EQUIPMENT FLEET
+            </a></li>
+            <li><a href="/reports.html" class="nav-item active">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                REPORTS
+            </a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <button class="btn btn-primary btn-full" onclick="window.location.href='/inspection.html'">New Inspection</button>
+            <a href="#" class="nav-item" id="logoutBtn" style="padding-left:0; background:transparent border:none;">
+                <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                SIGN OUT
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-wrapper">
+        <header class="top-header">
+            <div style="display: flex; align-items: center;">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+                    <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <div class="header-brand">Industrial Precision</div>
+            </div>
+            
+            <nav class="header-nav">
+                <a href="/admin_dashboard.html">Dashboard</a>
+                <a href="/inspectiontop.html">Inspections</a>
+                <a href="/dashboard.html">Equipment</a>
+                <a href="/reports.html" class="active">Reports</a>
+            </nav>
+            
+            <div class="header-actions">
+                <!-- Notifications -->
+                <div style="position: relative;">
+                    <button class="header-icon-btn" id="notificationBtn" aria-label="Notifications">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    </button>
+                    <div class="dropdown-menu" id="notificationDropdown">
+                        <div class="dropdown-header">Recent Alerts</div>
+                        <div class="dropdown-item">New inspection assignment</div>
+                        <div class="dropdown-item">Equipment EQ-8842 reported critical</div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item" style="color: var(--primary-color); font-weight: 600;">View all 2 messages</div>
+                    </div>
+                </div>
+
+                <!-- Settings -->
+                <div style="position: relative;">
+                    <button class="header-icon-btn" id="settingsBtn" aria-label="Settings">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    </button>
+                    <div class="dropdown-menu" id="settingsDropdown">
+                        <div class="dropdown-header">System Settings</div>
+                        <div class="dropdown-item">Unit Configuration</div>
+                        <div class="dropdown-item">Sector C Parameters</div>
+                        <div class="dropdown-item">Privacy Mode</div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item">More setting options...</div>
+                    </div>
+                </div>
+
+                <!-- Profile -->
+                <div style="position: relative;">
+                    <button class="header-icon-btn" id="profileBtn" style="padding: 0; padding-left: 0.5rem;" aria-label="Profile">
+                        <div class="avatar" style="border: 2px solid rgba(255,255,255,0.2); width: 32px; height: 32px; border-radius: 50%; background-color: #ddd; overflow: hidden;">
+                            <img src="https://ui-avatars.com/api/?name=User&background=random" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                    </button>
+                    <div class="dropdown-menu" id="profileDropdown">
+                        <div class="dropdown-header">Operator Account</div>
+                        <div class="dropdown-item" id="changeThemeBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                            Change Theme
+                        </div>
+                        <div class="dropdown-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            Change Password
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item" id="headerLogoutBtn" style="color: #e11d48;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                            Sign Out
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+        <div class="page-content">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Data Reports</h1>
+                    <p>Generate and download analytical reports for Unit 04-C.</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="loadReports()">Refresh Data</button>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">ALL INSPECTIONS</div>
+                <div class="table-container" style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                        <thead>
+                            <tr style="text-align: left; border-bottom: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.75rem;">
+                                <th style="padding: 1rem 0;">INSPECTION ID</th>
+                                <th style="padding: 1rem 0;">EQUIPMENT</th>
+                                <th style="padding: 1rem 0;">DATE & TIME</th>
+                                <th style="padding: 1rem 0;">STATUS</th>
+                                <th style="padding: 1rem 0; text-align: right;">ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportsTableBody" style="font-size: 0.875rem;">
+                            <!-- Data will be loaded here -->
+                            <tr>
+                                <td colspan="5" style="padding: 2rem; text-align: center; color: var(--text-muted);">Loading inspections...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Notification Container -->
+<div id="notification" class="notification"></div>
+
+<!-- Libraries for PDF Generation -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+<script src="/js/app.js"></script>
+<script>
+    async function loadReports() {
+        const tbody = document.getElementById('reportsTableBody');
+        try {
+            const res = await fetch('/api/inspections');
+            const data = await res.json();
+            
+            if (data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="padding: 2rem; text-align: center; color: var(--text-muted);">No inspections found.</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = '';
+            data.forEach(insp => {
+                const statusColor = insp.conditionOk === 'yes' && insp.safetyCheck === 'yes' ? 'status-passed' : 'status-alert';
+                const statusText = insp.conditionOk === 'yes' && insp.safetyCheck === 'yes' ? 'PASSED' : 'FLAGGED';
+                
+                const tr = document.createElement('tr');
+                tr.style.borderBottom = '1px solid var(--border-color)';
+                tr.innerHTML = `
+                    <td style="padding: 1rem 0; font-weight: 600;">${insp.id}</td>
+                    <td style="padding: 1rem 0;">
+                        <div style="font-weight: 600;">${insp.equipmentName}</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">${insp.equipmentId}</div>
+                    </td>
+                    <td style="padding: 1rem 0;">
+                        <div>${insp.date}</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">${insp.time}</div>
+                    </td>
+                    <td style="padding: 1rem 0;"><span class="status-badge ${statusColor}">${statusText}</span></td>
+                    <td style="padding: 1rem 0; text-align: right;">
+                        <button onclick='downloadPDF(${JSON.stringify(insp)})' style="background: none; border: none; color: var(--primary-color); font-weight: 600; cursor: pointer; text-decoration: underline;">Download PDF</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        } catch (err) {
+            console.error('Error loading reports:', err);
+            tbody.innerHTML = '<tr><td colspan="5" style="padding: 2rem; text-align: center; color: red;">Failed to load data.</td></tr>';
+        }
+    }
+
+    async function downloadPDF(insp) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        
+        // Header
+        doc.setFillColor(37, 99, 235); // Primary Color
+        doc.rect(0, 0, 210, 40, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(22);
+        doc.text('FIELD OPS - INSPECTION REPORT', 20, 25);
+        
+        doc.setFontSize(10);
+        doc.text(`Generated on: ${new Date().toLocaleString()}`, 140, 32);
+        
+        // Content
+        doc.setTextColor(33, 37, 41);
+        doc.setFontSize(14);
+        doc.setFont(undefined, 'bold');
+        doc.text('Summary Information', 20, 55);
+        
+        doc.autoTable({
+            startY: 60,
+            head: [['Field', 'Details']],
+            body: [
+                ['Inspection ID', insp.id],
+                ['Equipment Name', insp.equipmentName],
+                ['Equipment ID', insp.equipmentId],
+                ['Date', insp.date],
+                ['Time', insp.time],
+                ['Condition OK', insp.conditionOk.toUpperCase()],
+                ['Safety Check', insp.safetyCheck.toUpperCase()],
+                ['Remarks', insp.remarks || 'No remarks provided']
+            ],
+            theme: 'striped',
+            headStyles: { fillColor: [37, 99, 235] }
+        });
+        
+        // Image
+        if (insp.imageBase64) {
+            const finalY = doc.lastAutoTable.finalY || 150;
+            doc.setFontSize(14);
+            doc.text('Photographic Evidence', 20, finalY + 15);
+            
+            try {
+                // Ensure image is loaded properly
+                doc.addImage(insp.imageBase64, 'JPEG', 20, finalY + 20, 170, 100);
+            } catch (e) {
+                doc.text('[Image could not be rendered]', 20, finalY + 25);
+            }
+        }
+        
+        // Footer
+        doc.setFontSize(10);
+        doc.setTextColor(150);
+        doc.text('This is an electronically generated report from Industrial Precision.', 105, 285, { align: 'center' });
+        
+        doc.save(`${insp.id}_Report.pdf`);
+    }
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', loadReports);
+</script>
+</body>
+</html>
+
